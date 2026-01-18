@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Monitor</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Server Selector -->
+        <div id="selector-view" style="display: none;">
+            <header style="margin-bottom: 3rem;">
+                <h1>Select Dstat</h1>
+            </header>
+
+            <div class="section-title">
+                <span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                    </svg>
+                    Layer4 Dstats
+                </span>
+            </div>
+
+            <div class="server-grid">
+                <!-- Single Server BLDATA -->
+                <div class="server-card" onclick="window.location.href='/l4/BLDATA'">
+                    <div class="server-flag">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                            <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                            <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                            <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                        </svg>
+                    </div>
+                    <div class="server-details">
+                        <div class="server-name">BLDATA</div>
+                        <div class="server-status unprotected">Unprotected</div>
+                    </div>
+                    <div class="server-limit">~10Gbps</div>
+                    <div class="card-arrow">→</div>
+                </div>
+
+                <div class="server-card" onclick="window.location.href='/l4/NODE2'">
+                    <div class="server-flag">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                            <path d="M2 17l10 5 10-5"></path>
+                            <path d="M2 12l10 5 10-5"></path>
+                        </svg>
+                    </div>
+                    <div class="server-details">
+                        <div class="server-name">Node 2</div>
+                        <div class="server-status unprotected">Unprotected</div>
+                    </div>
+                    <div class="server-limit">~25Gbps</div>
+                    <div class="card-arrow">→</div>
+                </div>
+
+                <div class="server-card" onclick="window.location.href='/l4/NODE3'">
+                    <div class="server-flag">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+                            <rect x="9" y="9" width="6" height="6"></rect>
+                            <line x1="9" y1="1" x2="9" y2="4"></line>
+                            <line x1="15" y1="1" x2="15" y2="4"></line>
+                            <line x1="9" y1="20" x2="9" y2="23"></line>
+                            <line x1="15" y1="20" x2="15" y2="23"></line>
+                            <line x1="20" y1="9" x2="23" y2="9"></line>
+                            <line x1="20" y1="14" x2="23" y2="14"></line>
+                            <line x1="1" y1="9" x2="4" y2="9"></line>
+                            <line x1="1" y1="14" x2="4" y2="14"></line>
+                        </svg>
+                    </div>
+                    <div class="server-details">
+                        <div class="server-name">Node 3</div>
+                        <div class="server-status unprotected">Unprotected</div>
+                    </div>
+                    <div class="server-limit">~10Gbps</div>
+                    <div class="card-arrow">→</div>
+                </div>
+            </div>
+
+            <div class="section-title" style="margin-top: 3rem;">
+                <span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                    Layer7 Dstats
+                </span>
+            </div>
+
+            <div class="server-grid">
+                <div class="server-card" onclick="window.location.href='/l7/VYDANO'">
+                    <div class="server-flag">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                            <path
+                                d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                            </path>
+                        </svg>
+                    </div>
+                    <div class="server-details">
+                        <div class="server-name">Vydano</div>
+                        <div class="server-status protected">Protected</div>
+                    </div>
+                    <div class="server-limit">Layer 7</div>
+                    <div class="card-arrow">→</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard View -->
+        <div id="dashboard-view" class="dashboard-card" style="display: none;">
+            <header>
+                <div>
+                    <a href="/" class="back-btn">← Back</a>
+
+                    <h1>Network Monitor</h1>
+                    <div class="server-info">
+                        IP: <span id="ip-text">143.244.35.118</span>
+                        <button class="copy-btn" onclick="copyToClipboard('143.244.35.118')" aria-label="Copy IP">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                        </button>
+                        &nbsp;<span class="divider">|</span>&nbsp; Ports: 22, 53
+                    </div>
+                </div>
+                <div class="status-badge">
+                    <div class="status-dot"></div>
+                    Live
+                </div>
+            </header>
+
+            <div id="chart-container" class="chart-container">
+                <!-- Chart will be injected here -->
+            </div>
+
+            <div class="stats-grid">
+                <!-- Traffic Stats -->
+                <div class="stat-item">
+                    <div class="stat-label">Traffic Rate</div>
+                    <div class="stat-value" id="currentRate">0 Kb/s</div>
+                    <div class="stat-label" style="font-size: 0.75rem; margin-top: 0.25rem;">Peak limit: <span
+                            id="peakRate">0 Gb/s</span></div>
+                </div>
+
+                <!-- Packet Stats -->
+                <div class="stat-item">
+                    <div class="stat-label">Packet Rate</div>
+                    <div class="stat-value" id="currentPPS">0 PPS</div>
+                    <div class="stat-label" style="font-size: 0.75rem; margin-top: 0.25rem;">Peak limit: <span
+                            id="peakPPS">0 MPPS</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
